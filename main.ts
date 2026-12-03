@@ -44,7 +44,7 @@ CONCAT(a){let s="";for(let q of a){let r=rc(q);for(let v of r?cs(r):[ev(q)]){let
 LEFT(a){return sd(a,1)},
 RIGHT(a){return sd(a,0)},
 LEN(a){let t=W(ev(a[0]));return Z(t)?t:t.length},
-DATE(a){let p=a.map(tu);for(let x of p)if(Z(x))return x;if(p[0]<1900||p[0]>9999)return M;let n=p[0]*12+p[1]-1,y=Math.floor(n/12),s=(Date.UTC(y,n-y*12,1)+(p[2]-1)*864e5-T)/864e5;return s<61||s>2958465?M:s},
+DATE(a){if(a.length!=3)return V;let p=a.map(tu);for(let x of p)if(Z(x))return x;if(p[0]<1900||p[0]>9999)return M;let n=p[0]*12+p[1]-1,y=Math.floor(n/12),s=(Date.UTC(y,n-y*12,1)+(p[2]-1)*864e5-T)/864e5;return s<61||s>2958465?M:s},
 YEAR(a){return pt(a,0)},
 MONTH(a){return pt(a,1)},
 DAY(a){return pt(a,2)}};
